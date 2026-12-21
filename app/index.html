@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUCEO-Mut · Test-Prototyp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0f1c2b; --ink: #13253a; --paper: #ffffff; --accent: #1479c4; --muted: #6b7f95; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; font-family: Poppins, system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+  #stage { position: absolute; left: 50%; top: 50%; transform-origin: center; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .screen { position: absolute; inset: 0; }
+  .art { position: absolute; pointer-events: none; }
+  .layer, .variant { position: absolute; }
+  .variant { inset: 0; }
+  .layer { pointer-events: none; }
+  .hs { position: absolute; pointer-events: auto; border-radius: 10px; }
+  .hs.hot, .replay { cursor: pointer; }
+  .hs.frame { border-radius: 0; }
+  .hs.bobby { border-radius: 50%; }
+  .hs.again { border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(46,61,112,.18), inset 0 0 0 1.5px #bfdcf2; }
+  .hs.again img { position: absolute; left: 4px; top: 6px; width: 27px; pointer-events: none; }
+  .hs.again svg { position: absolute; right: -3px; bottom: -3px; width: 15px; pointer-events: none; }
+  .screen.flash .hs.hot:not(.frame), .screen.flash .replay { animation: flash .8s ease-out; }
+  @keyframes flash { 0% { background: rgba(20,121,196,.28); box-shadow: 0 0 0 2px rgba(20,121,196,.6); } 100% { background: transparent; box-shadow: none; } }
+
+  #subtitle { position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); max-width: min(80vw, 900px); padding: 12px 22px; border-radius: 16px; background: rgba(15,28,43,.86); color: #fff; font-size: clamp(16px, 2.2vw, 24px); line-height: 1.35; text-align: center; pointer-events: none; }
+
+  #menuBtn { position: fixed; top: 10px; left: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: rgba(255,255,255,.55); font-size: 18px; cursor: pointer; }
+  #menuBtn:hover { background: rgba(255,255,255,.18); color: #fff; }
+  .panel { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(8,16,26,.72); z-index: 10; }
+  .panel[hidden] { display: none; }
+  .card { width: min(92vw, 720px); max-height: 88vh; overflow: auto; background: var(--paper); color: var(--ink); border-radius: 22px; padding: 26px 28px; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+  .card h1 { margin: 0 0 4px; font-size: 26px; }
+  .card h2 { margin: 18px 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .card p { margin: 6px 0; color: #3b4f66; font-size: 15px; line-height: 1.5; }
+  .btn { border: 0; border-radius: 999px; padding: 12px 26px; font: 600 16px Poppins, sans-serif; background: var(--accent); color: #fff; cursor: pointer; }
+  .btn:disabled { opacity: .45; cursor: wait; }
+  .btn.ghost { background: #e8f1f9; color: var(--accent); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+  .bar { height: 6px; background: #e3ebf3; border-radius: 6px; overflow: hidden; margin: 16px 0 4px; }
+  #progress { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  label { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+  select, input[type=range] { font: 14px Poppins, sans-serif; max-width: 100%; }
+  #screens h3 { margin: 14px 0 6px; font-size: 13px; color: var(--accent); }
+  #screens .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .vartext { position: absolute; pointer-events: none; overflow: visible; }
+  #screens button { text-align: left; border: 1px solid #dfe8f1; background: #f7fafd; border-radius: 10px; padding: 7px 10px; font: 13px Poppins, sans-serif; color: var(--ink); cursor: pointer; }
+  #screens button.on { background: #dcecfa; border-color: var(--accent); }
+  kbd { background: #eef3f8; border-radius: 5px; padding: 1px 6px; font-size: 13px; }
+  @media (max-width: 600px) { #screens .grid { grid-template-columns: 1fr; } .card { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="subtitle" hidden></div>
+<button id="menuBtn" title="Menü für die Testleitung (Esc)">☰</button>
+
+<div id="start" class="panel">
+  <div class="card">
+    <h1>LUCEO-Mut · Test-Prototyp</h1>
+    <p>Onboarding, Hauptmenü, Modul 1 (Lektion 1 und 3) und Modul 2 (Referat, Sorgen vor dem Einschlafen, Fehler annehmen). Testversion mit Platzhalter-Stimme.</p>
+    <div class="bar"><div id="progress"></div></div>
+    <p style="font-size:13px">Bilder werden geladen …</p>
+    <div class="row"><button id="startBtn" class="btn" disabled>Start</button></div>
+    <h2>Für die Testleitung</h2>
+    <p><kbd>Esc</kbd> Menü · zu einem Screen springen, Stimme, Untertitel, Neustart</p>
+    <p><kbd>R</kbd> Bobby wiederholt · <kbd>S</kbd> Untertitel an/aus · <kbd>Rücktaste</kbd> zurück · <kbd>F</kbd> Vollbild</p>
+    <p>Kissen-Teile: Erscheint „Zum Unity-Build wechseln“, diesen Teil in Unity spielen und dann „Weiter in Figma“ tippen.</p>
+  </div>
+</div>
+
+<div id="menu" class="panel" hidden>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin:0"><h1>Menü für die Testleitung</h1><button id="closeMenu" class="btn ghost">Schließen</button></div>
+    <h2>Ton</h2>
+    <label><input type="checkbox" id="optVoice"> Bobby spricht</label>
+    <label style="margin-top:8px">Stimme <select id="voice"></select></label>
+    <p id="voiceWarn" hidden style="color:#b0574b;font-size:13px">Keine deutsche Stimme gefunden. Am besten Microsoft Edge mit Internet nutzen, oder in Windows unter Einstellungen → Zeit und Sprache → Sprache „Deutsch“ mit Sprachausgabe installieren.</p>
+    <label style="margin-top:8px">Tempo <input type="range" id="rate" min="0.7" max="1.2" step="0.05"></label>
+    <h2>Anzeige</h2>
+    <label><input type="checkbox" id="optSubs"> Untertitel</label>
+    <label style="margin-top:8px"><input type="checkbox" id="optMotion"> Animationen beim Öffnen eines Screens</label>
+    <label style="margin-top:8px"><input type="checkbox" id="optHints"> Tippbereiche aufleuchten lassen, wenn das Kind daneben tippt</label>
+    <h2>Zu einem Screen springen</h2>
+    <div id="screens"></div>
+    <div class="row"><button id="unlockM2" class="btn ghost">Modul 2 freischalten (Tor leuchtet)</button><button id="restart" class="btn">Von vorne beginnen</button></div>
+  </div>
+</div>
+
+<div id="endcard" class="panel" hidden>
+  <div class="card" style="text-align:center">
+    <h1>Hier geht es noch nicht weiter</h1>
+    <p>Dieser Button führt zu einem Teil, der in dieser Testversion noch nicht enthalten ist.</p>
+    <div class="row" style="justify-content:center"><button id="endBack" class="btn ghost">Zurück</button><button id="endRestart" class="btn">Neu starten</button></div>
+  </div>
+</div>
+
+<script src="manifest.js"></script>
+<script src="voice.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+LUCEO-Mut · test prototype (German)
+===================================
+
+A clickable version of the whole Figma prototype WITH SOUND:
+  onboarding (name, choose your Bobby, meet the cushion) → main menu →
+  Module 1: Lesson 1 and Lesson 3 →
+  Module 2: Presenting to the class · Worries before falling asleep · Accepting mistakes.
+Bobby speaks with the computer's built-in German voice (a placeholder until real
+recordings exist). No installation needed.
+
+
+1. OPEN IT
+----------
+1. Unzip the whole folder. Opening index.html from inside the zip preview
+   will not work.
+2. Double-click  index.html
+   - Best in Microsoft Edge with internet on: it has natural German voices
+     (Katja, Amala, Conrad). Chrome also works.
+   - If it opens in another browser: right-click index.html > Open with > Microsoft Edge.
+3. Wait until the bar is full, then click  Start.  The game goes fullscreen.
+4. Turn the laptop sound on.
+
+
+2. PLAY
+-------
+- Click or tap the buttons on screen, the same as in the Figma prototype.
+  Cards in the quizzes can be tapped or dragged.
+- Bobby reads each screen out loud. Tap Bobby to hear it again; on screens without
+  Bobby there is a small Bobby with a round arrow at the top right.
+- The small speaker buttons repeat a sentence. Tapping a picture says its line too.
+- Not sure where to click? Click anywhere. The clickable spots flash blue.
+- Screens animate in as in the Figma prototype. If that distracts a child,
+  switch "Animationen" off in the menu (Esc).
+- Where to go from the main menu (the cave):
+    the cave exit "Zum Weg" → the map:
+      the lessons (Lesson 1, Lesson 3; tap the ring of the current lesson, then "Start")
+      at the top right, the gate to the courage adventures ("Mut-Abenteuer").
+        It stays closed until Lesson 3 is finished; tapping it makes Bobby explain
+        when it opens. After Lesson 3 it glows. Tap it: the doors swing open and the
+        mountain world appears, one mountain per challenge:
+        "Vor der Klasse präsentieren" → presenting to the class
+        "Fehler gehören dazu" → accepting mistakes
+        "Sorgen vor dem Einschlafen" → worries before falling asleep
+        (two more mountains are shown locked in the fog)
+        The round arrow at the bottom left goes back to the map.
+      the cave at the bottom left → back to the cave
+  To test Module 2 straight away: menu (Esc) > "Modul 2 freischalten (Tor leuchtet)".
+- In Lesson 3 the goal picked on "Was ist dein Ziel?" decides which step pictures
+  come next; in "Sorgen vor dem Einschlafen" the worry and calm thought the child
+  picks show up again on the later screens (reset when the story starts again).
+- "Dein Weg zum Gipfel": tap the pictures in any order. Each tap puts that step on the
+  next station, from the bottom up. To start over, go back to "Was ist dein Ziel?".
+- The menu (Esc) lists Simone's 26.11 fixes (v2) and the Drehbuch-line screens that are
+  now in the flow, plus "Simones Feedback · erste Runde" (comparison versions, e.g. the
+  thought swap with one Bobby) and under "Hauptmenü" the old separate maps (HUB-02,
+  HUB-03). Those last two groups are not in the normal flow.
+
+
+3. KEYS FOR THE PERSON RUNNING THE TEST
+---------------------------------------
+  Esc         menu: jump to any screen (grouped by module), voice, speed,
+              subtitles, animations on/off, restart
+  R           Bobby says the screen again
+  S           subtitles on / off
+  Backspace   go back one screen
+  F           fullscreen on / off
+  The small menu button at the top-left corner opens the same menu.
+
+
+4. CUSHION PARTS
+----------------
+Some moments need the haptic cushion. A dark screen saying
+"Zum Unity-Build wechseln" will appear (facilitator only):
+  - with the Unity build: do that part in Unity, then click "Weiter in Figma"
+  - without it: click "Kein Unity? Tipp-Version nutzen" for an on-screen version
+
+
+5. GOOD TO KNOW
+---------------
+- Lesson 2 and the courage worlds without screens yet ("Auf andere zugehen",
+  "Eigene Wege gehen") are not in this build. Tapping them does nothing yet.
+- The voice is a placeholder computer voice and speaks German. It needs a German
+  voice on the computer: Edge brings one when online; offline, add it in Windows:
+  Settings > Time & language > Language & region > Deutsch > Language options >
+  Speech. The menu (Esc) shows a warning if no German voice is found.
+- No sound? Check the laptop volume, then press R. In the menu (Esc), make sure
+  "Bobby spricht" is ticked and try another voice.
+- Nothing is recorded or sent anywhere. Settings are only stored in this browser.

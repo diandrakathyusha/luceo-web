@@ -1,0 +1,17 @@
+# Local secrets (ElevenLabs key)
+/.env
+.env*
+
+# Exported test builds and zips (too big for GitHub, rebuildable)
+*.zip
+/LUCEO-Mut Test-Prototyp*/
+
+# Large intermediate build media and backups
+/build/full*/
+/build/backup*/
+/build/video/
+
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
